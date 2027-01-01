@@ -1,3 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>随笔 on clawbolt</title><link>https://clawbolt.github.io/tags/%E9%9A%8F%E7%AC%94/</link><description>Recent content in 随笔 on clawbolt</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Fri, 01 Jan 2027 10:00:00 +0800</lastBuildDate><atom:link href="https://clawbolt.github.io/tags/%E9%9A%8F%E7%AC%94/index.xml" rel="self" type="application/rss+xml"/><item><title>你好，世界：这个博客上线了</title><link>https://clawbolt.github.io/posts/hello-world/</link><pubDate>Fri, 01 Jan 2027 10:00:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/hello-world/</guid><description>&lt;p>这个博客今天正式上线了，地址是 &lt;a href="https://clawbolt.github.io/">clawbolt.github.io&lt;/a>。&lt;/p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>随笔 on clawbolt</title><link>https://clawbolt.github.io/tags/%E9%9A%8F%E7%AC%94/</link><description>Recent content in 随笔 on clawbolt</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Fri, 01 Jan 2027 16:00:00 +0800</lastBuildDate><atom:link href="https://clawbolt.github.io/tags/%E9%9A%8F%E7%AC%94/index.xml" rel="self" type="application/rss+xml"/><item><title>用 AI 做工程文档整理：三个边界</title><link>https://clawbolt.github.io/posts/ai-tools-three-boundaries/</link><pubDate>Fri, 01 Jan 2027 16:00:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/ai-tools-three-boundaries/</guid><description>&lt;p>我平时用 AI 工具做工程文档整理、资料归纳和代码辅助。用得越多，越觉得它真正有用的地方不是「替你想」，而是&lt;strong>替你省掉那些重复的搬砖&lt;/strong>。但用之前，有三条边界最好先说清楚。&lt;/p>
+&lt;h2 id="边界一整理可以交给它判断不能">边界一：整理可以交给它，判断不能&lt;/h2>
+&lt;p>适合交给 AI 的：&lt;/p>
+&lt;ul>
+&lt;li>把散落在多个文档里的信息摘出来，放到一张表里；&lt;/li>
+&lt;li>把一份长文档改写成摘要或提纲；&lt;/li>
+&lt;li>把格式不一的输入转成统一的 JSON / Markdown；&lt;/li>
+&lt;li>检查一份文档里的前后矛盾和遗漏。&lt;/li>
+&lt;/ul>
+&lt;p>不适合交给 AI 的：&lt;/p></description></item><item><title>你好，世界：这个博客上线了</title><link>https://clawbolt.github.io/posts/hello-world/</link><pubDate>Fri, 01 Jan 2027 10:00:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/hello-world/</guid><description>&lt;p>这个博客今天正式上线了，地址是 &lt;a href="https://clawbolt.github.io/">clawbolt.github.io&lt;/a>。&lt;/p>
 &lt;h2 id="为什么要写博客">为什么要写博客&lt;/h2>
 &lt;p>工程里最有价值的，往往不是最后那份图纸或者那份报告，而是过程中的判断：为什么这样定方向、为什么这个参数不能动、为什么一个看起来不起眼的阻断项必须停下来处理。这些判断不写下来就会流失，写下来才能复盘、被讨论、被复用。&lt;/p></description></item></channel></rss>
