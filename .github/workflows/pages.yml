@@ -54,6 +54,9 @@ jobs:
       - name: Publish built site to main root
         run: |
           touch public/.nojekyll
+          # 先清掉上一次发布的产物，避免已转为草稿或已删除的文章继续留在根目录被 Pages 发布
+          # （这里只删构建输出，不动 content/ layouts/ assets/ static/ 等源目录）
+          rm -rf 404.html about css favicon.svg index.html index.xml js posts robots.txt sitemap.xml tags
           rsync -a public/ ./
           git add -A
           if git diff --cached --quiet; then

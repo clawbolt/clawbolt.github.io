@@ -1,6 +1,7 @@
 ---
 title: "你好，世界：这个博客上线了"
 date: 2027-01-01T10:00:00+08:00
+draft: true
 description: "为什么搭这个博客，它写什么，以及它是如何用 Hugo 和 GitHub Pages 搭起来的。"
 tags: ["随笔", "GitHub Pages", "Hugo"]
 ---
