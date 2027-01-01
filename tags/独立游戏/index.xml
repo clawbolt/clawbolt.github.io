@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>独立游戏 on clawbolt</title><link>https://clawbolt.github.io/tags/%E7%8B%AC%E7%AB%8B%E6%B8%B8%E6%88%8F/</link><description>Recent content in 独立游戏 on clawbolt</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Fri, 01 Jan 2027 19:40:00 +0800</lastBuildDate><atom:link href="https://clawbolt.github.io/tags/%E7%8B%AC%E7%AB%8B%E6%B8%B8%E6%88%8F/index.xml" rel="self" type="application/rss+xml"/><item><title>《404》：把消防做成一条能一眼看懂的动作链</title><link>https://clawbolt.github.io/posts/404-game-design-notes/</link><pubDate>Fri, 01 Jan 2027 19:40:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/404-game-design-notes/</guid><description>&lt;p>最近在业余时间做一个小游戏，叫《404》。它的玩法其实一句话就能说完：&lt;/p>
+&lt;blockquote>
+&lt;p>深夜的居民楼，只有你一个消防员值班。砍门、灭火、背出伤员，攒钱买装备，一层层往上走——&lt;strong>每一层，都有一扇不该存在的 404 门。&lt;/strong>&lt;/p>&lt;/blockquote>
+&lt;p>这篇是设计笔记，不涉及任何还没公开的内容，只聊聊我是怎么把「消防」这个题材收成一条能一眼看懂的动作链的。&lt;/p></description></item><item><title>「夜班剪影」：用代码画一个消防题材小游戏的美术</title><link>https://clawbolt.github.io/posts/404-art-direction-silhouette/</link><pubDate>Fri, 01 Jan 2027 19:30:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/404-art-direction-silhouette/</guid><description>&lt;p>《404》是一个小体量的 2D 游戏。我不太想为了原型去堆素材，所以定了一个有点极端的约束：&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>纯代码绘制、零外部素材、游戏内没有 AI 生成图。&lt;/strong>&lt;/p>&lt;/blockquote>
+&lt;p>这套美术方向我给它起了个名字，叫「夜班剪影」：深夜居民楼剖面 + 消防员剪影 + 火、烟、灯光的冷暖对比。下面是这套定下来的规则。&lt;/p></description></item><item><title>用无头冒烟测试守住一个 Godot 小游戏原型</title><link>https://clawbolt.github.io/posts/godot-headless-prototype-testing/</link><pubDate>Fri, 01 Jan 2027 19:20:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/godot-headless-prototype-testing/</guid><description>&lt;p>《404》是一个 2D 小游戏原型，用 Godot 4.3 + GDScript 写，代码在本地跑、测试在无头模式里跑。单人做游戏，最容易崩的其实不是代码质量，而是**「改了一下就顺手把别的改坏了」**。所以我想从第一天起就有一个能一键跑完的冒烟测试。&lt;/p>
+&lt;h2 id="为什么是-godot-43">为什么是 Godot 4.3&lt;/h2>
+&lt;p>选引擎时我主要看三件事：&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>免费、轻、没有版税&lt;/strong>：安装包体积小，导出 Windows / macOS 都不需要额外授权；&lt;/li>
+&lt;li>&lt;strong>2D 够用&lt;/strong>：这个项目不需要 3D、不需要写实；&lt;/li>
+&lt;li>&lt;strong>无头模式能在 CI 里跑测试&lt;/strong>：这是最关键的一条——&lt;code>--headless --script&lt;/code> 可以不打开窗口执行脚本，所以「游戏能不能跑通一局」可以写成一个自动检查。&lt;/li>
+&lt;/ul>
+&lt;h2 id="原型的代码怎么摆">原型的代码怎么摆&lt;/h2>
+&lt;p>原型阶段故意&lt;strong>不拆场景&lt;/strong>：逻辑、输入、绘制、UI 都在一两个脚本里，改起来最快。&lt;/p></description></item><item><title>「感觉不好玩呢」：一次原型试玩之后的复盘</title><link>https://clawbolt.github.io/posts/404-playtest-lesson/</link><pubDate>Fri, 01 Jan 2027 19:10:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/404-playtest-lesson/</guid><description>&lt;p>做《404》原型的时候，我按着清单把该有的都做了：砍门、灭火、背人、救护车、奖金、升级、两层楼、404 门、结局、暂停、存档、标题画面。自动化测试 31 项全绿。&lt;/p>
+&lt;p>然后我完整玩了一遍。玩到第 2 层、救出三个人、拿到 $150、零升级——&lt;strong>感受是：感觉不好玩呢。&lt;/strong>&lt;/p></description></item><item><title>一个人做小游戏：把 issue、里程碑和检查点用起来</title><link>https://clawbolt.github.io/posts/indie-game-solo-workflow/</link><pubDate>Fri, 01 Jan 2027 19:00:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/indie-game-solo-workflow/</guid><description>&lt;p>一个人做游戏，最大的对手不是技术难度，而是&lt;strong>方向飘移&lt;/strong>：这个也想加，那个也想做，做到一半发现不好玩，或者快发售了才发现没人想要。&lt;/p>
+&lt;p>所以我给《404》搭了一套很轻的流程——都是 GitHub 上免费能用的东西，核心只有四个：模板化 issue、里程碑、检查点（闸门）、决策记录。&lt;/p></description></item></channel></rss>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>游戏开发 on clawbolt</title><link>https://clawbolt.github.io/tags/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/</link><description>Recent content in 游戏开发 on clawbolt</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Fri, 01 Jan 2027 19:20:00 +0800</lastBuildDate><atom:link href="https://clawbolt.github.io/tags/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/index.xml" rel="self" type="application/rss+xml"/><item><title>用无头冒烟测试守住一个 Godot 小游戏原型</title><link>https://clawbolt.github.io/posts/godot-headless-prototype-testing/</link><pubDate>Fri, 01 Jan 2027 19:20:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/godot-headless-prototype-testing/</guid><description>&lt;p>《404》是一个 2D 小游戏原型，用 Godot 4.3 + GDScript 写，代码在本地跑、测试在无头模式里跑。单人做游戏，最容易崩的其实不是代码质量，而是**「改了一下就顺手把别的改坏了」**。所以我想从第一天起就有一个能一键跑完的冒烟测试。&lt;/p>
+&lt;h2 id="为什么是-godot-43">为什么是 Godot 4.3&lt;/h2>
+&lt;p>选引擎时我主要看三件事：&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>免费、轻、没有版税&lt;/strong>：安装包体积小，导出 Windows / macOS 都不需要额外授权；&lt;/li>
+&lt;li>&lt;strong>2D 够用&lt;/strong>：这个项目不需要 3D、不需要写实；&lt;/li>
+&lt;li>&lt;strong>无头模式能在 CI 里跑测试&lt;/strong>：这是最关键的一条——&lt;code>--headless --script&lt;/code> 可以不打开窗口执行脚本，所以「游戏能不能跑通一局」可以写成一个自动检查。&lt;/li>
+&lt;/ul>
+&lt;h2 id="原型的代码怎么摆">原型的代码怎么摆&lt;/h2>
+&lt;p>原型阶段故意&lt;strong>不拆场景&lt;/strong>：逻辑、输入、绘制、UI 都在一两个脚本里，改起来最快。&lt;/p></description></item></channel></rss>
