@@ -1,5 +1,5 @@
 ---
-title: "给 agent 一条可规则化的中间态：工具、权限、审批与沙箱（设计全集 5/9）"
+title: "给 agent 一条可规则化的中间态：工具、权限、审批与沙箱"
 date: 2027-01-01T16:30:00+08:00
 description: "每条命令都问太烦，全放开太危险。答案不是二选一，而是把批准沉淀成可读的规则，再配上一层默认开启的沙箱。"
 tags: ["AI 工具", "Agent", "权限与安全", "Agent 设计"]
@@ -121,4 +121,4 @@ required = ["D"]            # 这些能力即使 auto 模式也要批准
 
 ---
 
-*这是「AI 编程 agent 设计全集」的第 5 篇。上一篇：[长任务不丢上下文](/posts/agent-context-and-memory/)；下一篇：[多 agent 不是组织架构图](/posts/agent-multi-agent-orchestration/)。*
+*这是系列的第 5 篇。上一篇：[长任务不丢上下文](/posts/agent-context-and-memory/)；下一篇：[多 agent 不是组织架构图](/posts/agent-multi-agent-orchestration/)。*

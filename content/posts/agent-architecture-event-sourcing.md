@@ -1,5 +1,5 @@
 ---
-title: "系统架构：分层、事件溯源与核心数据结构（设计全集 2/9）"
+title: "系统架构：分层、事件溯源与核心数据结构"
 date: 2027-01-01T16:15:00+08:00
 description: "四层结构（外壳、内核、执行层、模型层）、一套只追加的事件日志，以及线程、请求、回合、工具调用、策略这几样核心数据结构。"
 tags: ["AI 工具", "Agent", "架构", "Agent 设计"]
@@ -92,4 +92,4 @@ idle → running → (waiting_decision | waiting_peer | sleeping | idle)
 
 ---
 
-*这是「AI 编程 agent 设计全集」的第 2 篇。上一篇：[为什么还要再做一个 AI 编程 agent](/posts/why-another-coding-agent/)；下一篇：[回合引擎、上下文装配与模型层](/posts/agent-turn-engine-context-assembly/)。*
+*这是系列的第 2 篇。上一篇：[为什么还要再做一个 AI 编程 agent](/posts/why-another-coding-agent/)；下一篇：[回合引擎、上下文装配与模型层](/posts/agent-turn-engine-context-assembly/)。*

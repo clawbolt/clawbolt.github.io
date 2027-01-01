@@ -1,5 +1,5 @@
 ---
-title: "长任务不丢上下文：把 agent 的记忆分成五层（设计全集 4/9）"
+title: "长任务不丢上下文：把 agent 的记忆分成五层"
 date: 2027-01-01T16:25:00+08:00
 description: "「上下文是稀缺资源」不是一句口号：持久状态和对话内容要分开，摘要和原文要分开。五层记忆与压缩策略的完整设计。"
 tags: ["AI 工具", "Agent", "上下文工程", "Agent 设计"]
@@ -88,4 +88,4 @@ tags: ["AI 工具", "Agent", "上下文工程", "Agent 设计"]
 
 ---
 
-*这是「AI 编程 agent 设计全集」的第 4 篇。上一篇：[回合引擎、上下文装配与模型层](/posts/agent-turn-engine-context-assembly/)；下一篇：[给 agent 一条可规则化的中间态：权限、审批与沙箱](/posts/agent-permissions-and-sandbox/)。*
+*这是系列的第 4 篇。上一篇：[回合引擎、上下文装配与模型层](/posts/agent-turn-engine-context-assembly/)；下一篇：[给 agent 一条可规则化的中间态：权限、审批与沙箱](/posts/agent-permissions-and-sandbox/)。*

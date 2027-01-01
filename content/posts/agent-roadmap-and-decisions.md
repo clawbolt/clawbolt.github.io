@@ -1,5 +1,5 @@
 ---
-title: "路线图、技术选型与决策记录（设计全集 9/9）"
+title: "路线图、技术选型与决策记录"
 date: 2027-01-01T16:50:00+08:00
 description: "选 Rust、桌面优先、Tauri v2、多 agent 编排侧重——四个大决定，以及从最小内核到远端外壳的五个里程碑和验收标准。"
 tags: ["AI 工具", "Agent", "架构", "Agent 设计"]
@@ -107,4 +107,4 @@ Electron 把 Chromium 与 Node 一起打包，安装体积大、常驻内存高�
 
 ---
 
-*这是「AI 编程 agent 设计全集」的第 9 篇（完）。上一篇：[外壳与界面](/posts/agent-surfaces/)；系列第一篇：[为什么还要再做一个 AI 编程 agent](/posts/why-another-coding-agent/)。*
+*这是系列的第 9 篇（完）。上一篇：[外壳与界面](/posts/agent-surfaces/)；系列第一篇：[为什么还要再做一个 AI 编程 agent](/posts/why-another-coding-agent/)。*

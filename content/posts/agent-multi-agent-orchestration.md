@@ -1,5 +1,5 @@
 ---
-title: "多 agent 不是组织架构图：线程、看护与授权边界（设计全集 6/9）"
+title: "多 agent 不是组织架构图：线程、看护与授权边界"
 date: 2027-01-01T16:35:00+08:00
 description: "并行的价值来自隔离与边界，而不是把 agent 画成一棵树。多 agent 编排里真正需要的角色、通信原语、调度与防失控约束。"
 tags: ["AI 工具", "Agent", "多 agent 编排", "Agent 设计"]
@@ -78,4 +78,4 @@ tags: ["AI 工具", "Agent", "多 agent 编排", "Agent 设计"]
 
 ---
 
-*这是「AI 编程 agent 设计全集」的第 6 篇。上一篇：[给 agent 一条可规则化的中间态](/posts/agent-permissions-and-sandbox/)；下一篇：[扩展性：技能、外部工具协议、钩子与插件](/posts/agent-extensibility/)。*
+*这是系列的第 6 篇。上一篇：[给 agent 一条可规则化的中间态](/posts/agent-permissions-and-sandbox/)；下一篇：[扩展性：技能、外部工具协议、钩子与插件](/posts/agent-extensibility/)。*

@@ -1,5 +1,5 @@
 ---
-title: "回合引擎、上下文装配与模型层（设计全集 3/9）"
+title: "回合引擎、上下文装配与模型层"
 date: 2027-01-01T16:20:00+08:00
 description: "一个回合从输入到回答要经过哪些状态、上下文按什么顺序和预算装配、以及模型层怎么抽象差异、管住成本。"
 tags: ["AI 工具", "Agent", "架构", "Agent 设计"]
@@ -89,4 +89,4 @@ generate(system, messages, tools, stream) → text | tool_calls | usage
 
 ---
 
-*这是「AI 编程 agent 设计全集」的第 3 篇。上一篇：[系统架构](/posts/agent-architecture-event-sourcing/)；下一篇：[长任务不丢上下文：把 agent 的记忆分成五层](/posts/agent-context-and-memory/)。*
+*这是系列的第 3 篇。上一篇：[系统架构](/posts/agent-architecture-event-sourcing/)；下一篇：[长任务不丢上下文：把 agent 的记忆分成五层](/posts/agent-context-and-memory/)。*

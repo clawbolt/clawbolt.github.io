@@ -1,5 +1,5 @@
 ---
-title: "外壳与界面：守护进程、命令行、桌面与 IDE（设计全集 8/9）"
+title: "外壳与界面：守护进程、命令行、桌面与 IDE"
 date: 2027-01-01T16:45:00+08:00
 description: "内核与界面解耦，所有外壳共享同一事件库、同一线程与同一协议；外壳不做状态。以及为什么桌面壳不用 Electron。"
 tags: ["AI 工具", "Agent", "架构", "Agent 设计"]
@@ -84,4 +84,4 @@ tags: ["AI 工具", "Agent", "架构", "Agent 设计"]
 
 ---
 
-*这是「AI 编程 agent 设计全集」的第 8 篇。上一篇：[扩展性](/posts/agent-extensibility/)；下一篇：[路线图、技术选型与决策记录](/posts/agent-roadmap-and-decisions/)。*
+*这是系列的第 8 篇。上一篇：[扩展性](/posts/agent-extensibility/)；下一篇：[路线图、技术选型与决策记录](/posts/agent-roadmap-and-decisions/)。*

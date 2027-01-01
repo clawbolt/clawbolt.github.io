@@ -1,5 +1,5 @@
 ---
-title: "扩展性：技能、外部工具协议、钩子与插件（设计全集 7/9）"
+title: "扩展性：技能、外部工具协议、钩子与插件"
 date: 2027-01-01T16:40:00+08:00
 description: "目标很明确：能力可以加进来，而不用改内核。五个扩展点：技能、MCP、钩子、自定义命令与子 agent 档案、插件包。"
 tags: ["AI 工具", "Agent", "架构", "Agent 设计"]
@@ -78,4 +78,4 @@ commands_allowlist = ["rg", "jq"]
 
 ---
 
-*这是「AI 编程 agent 设计全集」的第 7 篇。上一篇：[多 agent 不是组织架构图](/posts/agent-multi-agent-orchestration/)；下一篇：[外壳与界面：守护进程、命令行、桌面与 IDE](/posts/agent-surfaces/)。*
+*这是系列的第 7 篇。上一篇：[多 agent 不是组织架构图](/posts/agent-multi-agent-orchestration/)；下一篇：[外壳与界面：守护进程、命令行、桌面与 IDE](/posts/agent-surfaces/)。*

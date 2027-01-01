@@ -1,5 +1,5 @@
 ---
-title: "为什么还要再做一个 AI 编程 agent（设计全集 1/9）"
+title: "为什么还要再做一个 AI 编程 agent"
 date: 2027-01-01T16:10:00+08:00
 description: "把一套 AI 编程 agent 的设计完整写出来。第一篇：定位、参照系、设计原则、非目标与验收判据。"
 tags: ["AI 工具", "Agent", "设计思考", "Agent 设计"]
@@ -96,4 +96,4 @@ tags: ["AI 工具", "Agent", "设计思考", "Agent 设计"]
 
 ---
 
-*这是「AI 编程 agent 设计全集」的第 1 篇。下一篇：[系统架构：分层、事件溯源与核心数据结构](/posts/agent-architecture-event-sourcing/)。*
+*这是系列的第 1 篇。下一篇：[系统架构：分层、事件溯源与核心数据结构](/posts/agent-architecture-event-sourcing/)。*
