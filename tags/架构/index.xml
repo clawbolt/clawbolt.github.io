@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>架构 on clawbolt</title><link>https://clawbolt.github.io/tags/%E6%9E%B6%E6%9E%84/</link><description>Recent content in 架构 on clawbolt</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Fri, 01 Jan 2027 16:50:00 +0800</lastBuildDate><atom:link href="https://clawbolt.github.io/tags/%E6%9E%B6%E6%9E%84/index.xml" rel="self" type="application/rss+xml"/><item><title>路线图、技术选型与决策记录（设计全集 9/9）</title><link>https://clawbolt.github.io/posts/agent-roadmap-and-decisions/</link><pubDate>Fri, 01 Jan 2027 16:50:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/agent-roadmap-and-decisions/</guid><description>&lt;p>最后一篇收尾：技术选型、里程碑、怎么评测，以及四个已经拍板的决策（以及为什么）。&lt;/p>
+&lt;h2 id="技术栈选-rust">技术栈：选 Rust&lt;/h2>
+&lt;p>已拍板的语言是 &lt;strong>Rust&lt;/strong>。理由：单二进制分发、没有运行时依赖、性能与并发强；代价是迭代慢于 TypeScript、模型 SDK 生态弱（以手写 HTTP + SSE 为主）。&lt;/p>
+&lt;p>对冲办法：provider 层做成&lt;strong>薄适配器&lt;/strong>，只做 OpenAI 兼容与 Anthropic 两种格式起步，不引重型框架。&lt;/p></description></item><item><title>外壳与界面：守护进程、命令行、桌面与 IDE（设计全集 8/9）</title><link>https://clawbolt.github.io/posts/agent-surfaces/</link><pubDate>Fri, 01 Jan 2027 16:45:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/agent-surfaces/</guid><description>&lt;p>原则很早就定了：&lt;strong>内核与界面解耦。所有外壳共享同一事件库、同一线程与同一协议；外壳不做状态。&lt;/strong>&lt;/p>
+&lt;p>这意味着：任何界面看到的东西，都只是内核事件日志的一个投影；关掉界面，线程照常跑；换个界面打开，还是同一份日志。&lt;/p>
+&lt;h2 id="协议">协议&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>本地&lt;/strong>：守护进程监听一个本地 socket，走 JSON-RPC。方法比如：列线程、发消息、取事件、解决审批、订阅看护。&lt;/li>
+&lt;li>&lt;strong>事件流&lt;/strong>：订阅后推送增量事件；断线重连按事件序号续传。&lt;/li>
+&lt;li>&lt;strong>一份事件库&lt;/strong>：一个用户一份 SQLite 事件库；多个外壳可以同时连到同一份库（比如命令行与 IDE 同时观察同一线程）。&lt;/li>
+&lt;li>&lt;strong>远端模式&lt;/strong>：守护进程可以监听端口（带 token，TLS 由上层终结），Web 界面或其他机器上的客户端可以连。&lt;/li>
+&lt;/ul>
+&lt;h2 id="命令行">命令行&lt;/h2>
+&lt;p>命令行是「次外壳」，但机器可读的输出要早做——评测与自动化脚本都靠它。&lt;/p></description></item><item><title>扩展性：技能、外部工具协议、钩子与插件（设计全集 7/9）</title><link>https://clawbolt.github.io/posts/agent-extensibility/</link><pubDate>Fri, 01 Jan 2027 16:40:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/agent-extensibility/</guid><description>&lt;p>内核是小的，但能力要能长。这一篇是扩展性的设计，目标一句话：&lt;strong>能力可以加进来，而不用改内核。&lt;/strong>&lt;/p>
+&lt;p>五个扩展点：技能、外部工具协议（MCP）、钩子、自定义命令与子 agent 档案；再加一个把它们打包在一起的格式。&lt;/p>
+&lt;h2 id="1-技能skills">1. 技能（Skills）&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>形式&lt;/strong>：一个目录加一份 &lt;code>SKILL.md&lt;/code>（带 YAML 头信息：名字、描述、什么时候用、可选元数据），可以附带脚本与参考资料。&lt;/li>
+&lt;li>&lt;strong>位置&lt;/strong>：内置目录、项目级目录、插件包内，三层可覆盖。&lt;/li>
+&lt;li>&lt;strong>渐进披露&lt;/strong>：上下文里只放「名字 + 一句描述」的索引；模型判断相关时，再用 &lt;code>load_skill(name)&lt;/code> 读全文。这样几十个技能也占不了多少窗口。&lt;/li>
+&lt;li>技能可以声明依赖的工具（比如需要 &lt;code>bash&lt;/code> 才能用）和所需权限，加载时提示。&lt;/li>
+&lt;/ul>
+&lt;p>一条原则：&lt;strong>技能就是「给模型的操作手册」&lt;/strong>——能用文字讲清楚的流程，不要用代码实现。&lt;/p></description></item><item><title>回合引擎、上下文装配与模型层（设计全集 3/9）</title><link>https://clawbolt.github.io/posts/agent-turn-engine-context-assembly/</link><pubDate>Fri, 01 Jan 2027 16:20:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/agent-turn-engine-context-assembly/</guid><description>&lt;p>一个回合（Turn）= 一次从输入到最终回答的模型–工具循环。这一篇讲内核里最核心的三块：&lt;strong>回合引擎&lt;/strong>、&lt;strong>上下文装配器&lt;/strong>和&lt;strong>模型层&lt;/strong>。&lt;/p>
+&lt;h2 id="回合引擎">回合引擎&lt;/h2>
+&lt;p>状态机大致是这样：&lt;/p>
+&lt;pre tabindex="0">&lt;code>idle ──输入──▶ assembling ──▶ streaming ──有工具调用──▶ executing ──▶ streaming
+ │ │
+ └──无工具调用/拒绝──▶ finishing ──▶ idle
+ ▲
+ steer / 停止 ───┘（在下一个安全边界生效）
+&lt;/code>&lt;/pre>&lt;ul>
+&lt;li>&lt;strong>assembling&lt;/strong>：调用上下文装配器，产出本回合的模型输入与预算明细。&lt;/li>
+&lt;li>&lt;strong>streaming&lt;/strong>：流式接收模型输出（文本 + 工具调用）；文本实时投影到界面。&lt;/li>
+&lt;li>&lt;strong>executing&lt;/strong>：并发执行同批独立的工具调用；有依赖的调用顺序执行。&lt;/li>
+&lt;li>&lt;strong>finishing&lt;/strong>：产出最终回答；如果本回合应当产生里程碑、PR 或计划变更，检查证据是否齐备。&lt;/li>
+&lt;li>&lt;strong>steer（插话）&lt;/strong>：用户或父线程的新输入不是「等回合结束」，而是在下一个安全边界（两次模型调用之间）注入并重排优先级。&lt;/li>
+&lt;li>&lt;strong>停止&lt;/strong>：立即终止流与运行中的工具（可配置是否等当前工具收尾），记录 &lt;code>interrupted&lt;/code>。&lt;/li>
+&lt;li>&lt;strong>错误&lt;/strong>：模型或 provider 的错误按重试策略处理；&lt;strong>工具错误不算回合失败&lt;/strong>，而是作为带 &lt;code>ok=false&lt;/code> 和修复建议的 &lt;code>tool_result&lt;/code> 回填给模型，让它自己修。&lt;/li>
+&lt;/ul>
+&lt;p>并发规则：&lt;/p></description></item><item><title>系统架构：分层、事件溯源与核心数据结构（设计全集 2/9）</title><link>https://clawbolt.github.io/posts/agent-architecture-event-sourcing/</link><pubDate>Fri, 01 Jan 2027 16:15:00 +0800</pubDate><guid>https://clawbolt.github.io/posts/agent-architecture-event-sourcing/</guid><description>&lt;p>这套 agent 的架构想守住一句话：&lt;strong>会话是事件的投影。&lt;/strong> 具体拆开，就是四层结构加一份只追加的事件日志。&lt;/p>
+&lt;h2 id="四层结构">四层结构&lt;/h2>
+&lt;pre tabindex="0">&lt;code>┌─────────────────────────────────────────────────────────────┐
+│ 外壳（Dock） 桌面（首个）· 命令行/TUI · IDE 扩展 · Web · CI │
+├─────────────────────────────────────────────────────────────┤
+│ 内核（Core） │
+│ 线程管理 · 回合引擎 · 上下文装配 · 工具注册表 · 权限引擎 │
+│ 事件日志 · 记忆 · 调度（看护/定时） · 委派 · 看板/计划 │
+├─────────────────────────────────────────────────────────────┤
+│ 执行层（Runtime） 沙箱 · Shell · 文件系统 · Git · PR · 网络 │
+├─────────────────────────────────────────────────────────────┤
+│ 模型层（Providers） 适配 · 路由 · 流式 · 重试 · 成本统计 │
+└─────────────────────────────────────────────────────────────┘
+&lt;/code>&lt;/pre>&lt;ul>
+&lt;li>&lt;strong>外壳&lt;/strong>不做状态，只做投影与输入；任何外壳都能独立替换。&lt;/li>
+&lt;li>&lt;strong>内核&lt;/strong>是本体的所在；它只通过事件日志与执行层交互。&lt;/li>
+&lt;li>&lt;strong>执行层&lt;/strong>把「副作用」集中隔离：读写文件、跑命令、访问网络、创建 worktree、操作 PR。&lt;/li>
+&lt;li>&lt;strong>模型层&lt;/strong>抽象模型差异：消息格式、工具调用、流式、缓存、token 计数。&lt;/li>
+&lt;/ul>
+&lt;p>实现上，内核是一个本地守护进程，所有外壳通过 JSON-RPC 连它（第八篇细讲外壳）。&lt;/p></description></item></channel></rss>
