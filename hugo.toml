@@ -1,0 +1,52 @@
+baseURL = "https://clawbolt.github.io/"
+languageCode = "zh-CN"
+defaultContentLanguage = "zh"
+title = "clawbolt"
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 120
+
+[taxonomies]
+  tag = "tags"
+
+[params]
+  author = "clawbolt"
+  tagline = "汽车冲压工程 · Rust · AI 工具"
+  description = "clawbolt 的个人博客：记录汽车冲压工艺、Rust 工程实践与 AI 辅助工具。"
+  footerMotto = "保持好奇，持续记录。"
+  github = "https://github.com/clawbolt"
+  topics = [
+    "汽车冲压工艺与模具设计",
+    "Rust 工程实践",
+    "AI 辅助工程工具",
+  ]
+
+[[menus.main]]
+  name = "文章"
+  pageRef = "/posts"
+  weight = 10
+
+[[menus.main]]
+  name = "标签"
+  pageRef = "/tags"
+  weight = 20
+
+[[menus.main]]
+  name = "关于"
+  pageRef = "/about"
+  weight = 30
+
+[markup]
+  [markup.highlight]
+    style = "github-dark"
+    noClasses = true
+    lineNos = false
+    tabWidth = 2
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5

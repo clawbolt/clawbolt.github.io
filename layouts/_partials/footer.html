@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-copy">© {{ now.Year }} {{ site.Title }} · {{ site.Params.footerMotto }}</p>
+    <p class="footer-links">
+      {{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a><span aria-hidden="true">·</span>{{ end }}
+      {{ with site.Params.github }}<a href="{{ . }}" rel="me noopener" target="_blank">GitHub</a><span aria-hidden="true">·</span>{{ end }}
+      <span>Hugo 驱动 · GitHub Pages 托管</span>
+    </p>
+  </div>
+</footer>

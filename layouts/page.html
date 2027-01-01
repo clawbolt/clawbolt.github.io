@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{ $isPost := eq .Section "posts" }}
+<article class="post">
+  <header class="post-header{{ if not $isPost }} is-plain{{ end }}">
+    {{ if $isPost }}
+    <p class="post-eyebrow"><a href="{{ "posts/" | relURL }}">文章</a></p>
+    {{ end }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{ if $isPost }}
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ .ReadingTime }} 分钟阅读</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ .WordCount }} 字</span>
+    </div>
+    {{ with .GetTerms "tags" }}
+    <div class="tags">
+      {{ range . }}<a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+    </div>
+    {{ end }}
+    {{ end }}
+  </header>
+
+  {{ if and $isPost (strings.Contains .TableOfContents "<ul") }}
+  <aside class="toc" aria-label="目录">
+    <p class="toc-title">目录</p>
+    {{ .TableOfContents }}
+  </aside>
+  {{ end }}
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  {{ if $isPost }}
+  <footer class="post-footer">
+    <a class="back-link" href="{{ "posts/" | relURL }}">← 返回文章列表</a>
+    {{ with .GetTerms "tags" }}
+    <div class="tags">
+      {{ range . }}<a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+    </div>
+    {{ end }}
+  </footer>
+  {{ if or .PrevInSection .NextInSection }}
+  <nav class="post-nav" aria-label="相邻文章">
+    {{ with .NextInSection }}
+    <a class="is-prev" href="{{ .RelPermalink }}">
+      <span class="post-nav-label">← 下一篇</span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{ else }}<span></span>{{ end }}
+    {{ with .PrevInSection }}
+    <a class="is-next" href="{{ .RelPermalink }}">
+      <span class="post-nav-label">上一篇 →</span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </nav>
+  {{ end }}
+  {{ end }}
+</article>
+{{ end }}

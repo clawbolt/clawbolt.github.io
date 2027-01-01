@@ -1,0 +1,12 @@
+{{ define "main" }}
+<header class="page-header">
+  <p class="page-eyebrow">Tags</p>
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="page-count">共 {{ len .Data.Terms }} 个标签</p>
+</header>
+<div class="tag-cloud">
+  {{ range .Data.Terms.Alphabetical }}
+  <a class="tag-cloud-item" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} <span class="tag-count">{{ .Count }}</span></a>
+  {{ end }}
+</div>
+{{ end }}

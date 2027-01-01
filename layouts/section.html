@@ -1,0 +1,13 @@
+{{ define "main" }}
+<header class="page-header">
+  <p class="page-eyebrow">Archive</p>
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
+  <p class="page-count">共 {{ len .Pages }} 篇文章 · 按发布时间排序</p>
+</header>
+<div class="post-list">
+  {{ range .Pages.ByDate.Reverse }}
+    {{ partial "post-item.html" . }}
+  {{ end }}
+</div>
+{{ end }}

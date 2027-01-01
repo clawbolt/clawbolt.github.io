@@ -1,0 +1,66 @@
+name: Build and publish Hugo site
+
+# 说明：仓库名为 clawbolt.github.io（用户站点），GitHub 自动把 Pages 的来源设为
+# “分支 main / 根目录”（legacy 构建）。因此这里的做法是：在 Actions 里构建 Hugo，
+# 再把 public/ 的输出提交到 main 根目录，由 Pages 原样发布；
+# 根目录的 .nojekyll 会关闭 Jekyll 处理，保证 HTML 原样送达。
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "index.html"
+      - "index.xml"
+      - "404.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "favicon.svg"
+      - "css/**"
+      - "js/**"
+      - "about/**"
+      - "posts/**"
+      - "tags/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-publish
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.147.7"
+          extended: true
+
+      - name: Build with Hugo
+        run: hugo --gc --minify
+
+      - name: Publish built site to main root
+        run: |
+          touch public/.nojekyll
+          rsync -a public/ ./
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(publish): rebuild site [skip ci]"
+          git push

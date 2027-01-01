@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="not-found">
+  <p class="not-found-code">404</p>
+  <p class="not-found-text">这一页不在图纸上。</p>
+  <div class="hero-links" style="justify-content: center">
+    <a class="pill pill-primary" href="{{ "/" | relURL }}">返回首页</a>
+    <a class="pill" href="{{ "posts/" | relURL }}">浏览文章</a>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,1 @@
+(function(){var e=document.documentElement,t=document.querySelector(".theme-toggle");if(!t)return;t.addEventListener("click",function(){var t=e.dataset.theme==="dark"?"light":"dark";e.dataset.theme=t;try{localStorage.setItem("theme",t)}catch{}})})()

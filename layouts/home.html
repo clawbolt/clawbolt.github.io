@@ -1,0 +1,35 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="hero-eyebrow">个人博客</p>
+    <h1 class="hero-title">{{ site.Title }}</h1>
+    <p class="hero-lead">{{ site.Params.description }}</p>
+    <div class="hero-links">
+      <a class="pill pill-primary" href="{{ "posts/" | relURL }}">开始阅读 <span aria-hidden="true">→</span></a>
+      <a class="pill" href="{{ "about/" | relURL }}">关于</a>
+      {{ with site.Params.github }}<a class="pill" href="{{ . }}" target="_blank" rel="me noopener">GitHub</a>{{ end }}
+    </div>
+  </div>
+  {{ with site.Params.topics }}
+  <aside class="hero-card" aria-label="关注领域">
+    <p class="hero-card-title">正在关注</p>
+    <ul class="hero-topics">
+      {{ range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  </aside>
+  {{ end }}
+</section>
+
+<section class="home-posts" aria-label="近期文章">
+  <div class="section-head">
+    <h2 class="section-title">近期文章</h2>
+    <a class="section-more" href="{{ "posts/" | relURL }}">全部文章 →</a>
+  </div>
+  <div class="post-list">
+    {{ $posts := where site.RegularPages "Section" "posts" }}
+    {{ range first 5 $posts.ByDate.Reverse }}
+      {{ partial "post-item.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

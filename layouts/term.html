@@ -1,0 +1,12 @@
+{{ define "main" }}
+<header class="page-header">
+  <p class="page-eyebrow">Tag</p>
+  <h1 class="page-title">#{{ .Title }}</h1>
+  <p class="page-count">共 {{ len .Pages }} 篇文章 · <a href="{{ "tags/" | relURL }}">查看全部标签</a></p>
+</header>
+<div class="post-list">
+  {{ range .Pages.ByDate.Reverse }}
+    {{ partial "post-item.html" . }}
+  {{ end }}
+</div>
+{{ end }}
